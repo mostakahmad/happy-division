@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ভাগের জাদুর খেলা | Kids Math Sound Game</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <style>
+    :root {
+      --sky: #eaf9ff;
+      --mint: #eafff1;
+      --sun: #fff3bf;
+      --pink: #ffe4f2;
+      --purple: #f1e8ff;
+      --deep: #24304a;
+      --green: #1fa774;
+      --green-2: #33c58a;
+      --orange: #ff9f43;
+      --red: #ff5f6d;
+      --blue: #4f8cff;
+      --yellow: #ffd43b;
+      --card: rgba(255,255,255,.88);
+      --shadow: 0 20px 60px rgba(36, 48, 74, .13);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--deep);
+      font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", system-ui, -apple-system, Segoe UI, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 212, 59, .48), transparent 24rem),
+        radial-gradient(circle at 92% 15%, rgba(79, 140, 255, .28), transparent 22rem),
+        radial-gradient(circle at 16% 92%, rgba(31, 167, 116, .20), transparent 20rem),
+        linear-gradient(135deg, var(--sky), var(--mint) 42%, #fff 100%);
+    }
+
+    .floating-shape {
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .66;
+      filter: blur(.2px);
+      animation: drift 7s ease-in-out infinite;
+    }
+
+    .shape-1 { top: 7%; left: 3%; font-size: clamp(2.5rem, 7vw, 5rem); }
+    .shape-2 { top: 18%; right: 4%; font-size: clamp(2.2rem, 6vw, 4.6rem); animation-delay: -2s; }
+    .shape-3 { bottom: 7%; left: 5%; font-size: clamp(2.2rem, 5vw, 4rem); animation-delay: -3s; }
+    .shape-4 { bottom: 12%; right: 6%; font-size: clamp(2.3rem, 6vw, 4.8rem); animation-delay: -4s; }
+
+    @keyframes drift {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      padding: 22px 0 40px;
+    }
+
+    .glass-card {
+      border: 1px solid rgba(255,255,255,.75);
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-card {
+      padding: clamp(18px, 3vw, 34px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 212, 59, .22);
+      right: -90px;
+      top: -90px;
+    }
+
+    .brand-pill,
+    .tiny-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      border: 0;
+      border-radius: 999px;
+      padding: .55rem .95rem;
+      font-weight: 800;
+      background: rgba(255,255,255,.88);
+      box-shadow: 0 12px 30px rgba(36,48,74,.10);
+    }
+
+    .hero-title {
+      font-weight: 950;
+      line-height: 1.05;
+      font-size: clamp(2.1rem, 5vw, 4.65rem);
+      letter-spacing: -.03em;
+      margin: 16px 0 12px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--green), var(--blue), var(--orange));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      max-width: 760px;
+      font-size: clamp(1rem, 1.7vw, 1.22rem);
+      color: rgba(36,48,74,.82);
+      margin-bottom: 22px;
+    }
+
+    .main-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: .95rem 1.3rem;
+      font-weight: 900;
+      letter-spacing: .01em;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .main-btn:hover,
+    .option-btn:hover,
+    .chip-btn:hover,
+    .sound-toggle:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.05);
+    }
+
+    .btn-play {
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--green-2));
+      box-shadow: 0 18px 36px rgba(31,167,116,.28);
+    }
+
+    .btn-learn {
+      color: var(--deep);
+      background: linear-gradient(135deg, #fff, #fff4b0);
+      box-shadow: 0 18px 36px rgba(255,212,59,.20);
+    }
+
+    .btn-speak {
+      color: white;
+      background: linear-gradient(135deg, var(--blue), #7c5cff);
+      box-shadow: 0 18px 36px rgba(79,140,255,.24);
+    }
+
+    .mascot-area {
+      min-height: 260px;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .mascot {
+      width: min(250px, 72vw);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      position: relative;
+      font-size: clamp(6rem, 16vw, 9rem);
+      background: radial-gradient(circle at 30% 24%, #fff, #fff3bf 34%, #ffd43b 100%);
+      box-shadow: inset 0 0 0 10px rgba(255,255,255,.65), 0 26px 50px rgba(255,159,67,.24);
+      animation: bounceHero 2.6s ease-in-out infinite;
+    }
+
+    .mascot::before,
+    .mascot::after {
+      content: "✨";
+      position: absolute;
+      font-size: 2rem;
+      animation: sparkle 2.2s ease-in-out infinite;
+    }
+
+    .mascot::before { left: -18px; top: 30px; }
+    .mascot::after { right: -18px; bottom: 34px; animation-delay: -.8s; }
+
+    @keyframes bounceHero {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(2deg); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { transform: scale(.92) rotate(0deg); opacity: .7; }
+      50% { transform: scale(1.18) rotate(14deg); opacity: 1; }
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      min-height: 92px;
+      padding: 14px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(255,255,255,.82);
+      box-shadow: 0 14px 28px rgba(36,48,74,.08);
+    }
+
+    .stat-card small {
+      display: block;
+      color: rgba(36,48,74,.64);
+      font-weight: 800;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-weight: 950;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+    }
+
+    .section-title {
+      font-weight: 950;
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      margin-bottom: 8px;
+    }
+
+    .section-copy {
+      color: rgba(36,48,74,.72);
+      margin-bottom: 18px;
+    }
+
+    .learn-card,
+    .game-card,
+    .formula-card,
+    .mini-card {
+      padding: clamp(16px, 2.6vw, 28px);
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .formula-item {
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.72));
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: 0 16px 34px rgba(36,48,74,.09);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .formula-item::after {
+      content: attr(data-icon);
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      font-size: 2rem;
+      opacity: .84;
+    }
+
+    .formula-item h3 {
+      font-size: 1.25rem;
+      font-weight: 950;
+      margin-bottom: 10px;
+    }
+
+    .formula-box {
+      border-radius: 18px;
+      padding: 12px 14px;
+      background: rgba(36,48,74,.06);
+      font-weight: 950;
+      margin-bottom: 10px;
+      color: #162038;
+    }
+
+    .example-line {
+      margin: 0;
+      color: rgba(36,48,74,.78);
+      font-weight: 750;
+    }
+
+    .interactive-equation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.74);
+      border: 1px dashed rgba(79,140,255,.30);
+      margin-top: 18px;
+      font-weight: 950;
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+    }
+
+    .equation-token {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: white;
+      box-shadow: 0 10px 22px rgba(36,48,74,.08);
+    }
+
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip-btn,
+    .sound-toggle {
+      border: 0;
+      border-radius: 999px;
+      padding: .72rem 1rem;
+      font-weight: 900;
+      background: rgba(255,255,255,.92);
+      color: var(--deep);
+      box-shadow: 0 12px 22px rgba(36,48,74,.10);
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .chip-btn.active {
+      color: white;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+    }
+
+    .sound-toggle.active {
+      color: white;
+      background: linear-gradient(135deg, var(--blue), #7c5cff);
+    }
+
+    .progress-shell {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .game-stat {
+      padding: 14px 10px;
+      text-align: center;
+      border-radius: 20px;
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 12px 24px rgba(36,48,74,.08);
+    }
+
+    .game-stat small {
+      display: block;
+      font-weight: 850;
+      color: rgba(36,48,74,.66);
+    }
+
+    .game-stat strong {
+      font-size: clamp(1.1rem, 2vw, 1.6rem);
+      font-weight: 950;
+    }
+
+    .question-board {
+      position: relative;
+      min-height: 310px;
+      border-radius: 30px;
+      padding: clamp(18px, 3vw, 34px);
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.96), rgba(255,255,255,.78)),
+        repeating-linear-gradient(45deg, rgba(79,140,255,.05), rgba(79,140,255,.05) 12px, rgba(31,167,116,.04) 12px, rgba(31,167,116,.04) 24px);
+      border: 1px solid rgba(255,255,255,.95);
+      box-shadow: inset 0 0 0 1px rgba(79,140,255,.06), 0 22px 40px rgba(36,48,74,.12);
+      overflow: hidden;
+    }
+
+    .question-board::before {
+      content: "🎈";
+      position: absolute;
+      font-size: 3rem;
+      left: 16px;
+      bottom: 12px;
+      opacity: .78;
+      animation: balloon 3s ease-in-out infinite;
+    }
+
+    .question-board::after {
+      content: "🚀";
+      position: absolute;
+      right: 18px;
+      top: 14px;
+      font-size: 2.9rem;
+      opacity: .78;
+      animation: rocket 3.6s ease-in-out infinite;
+    }
+
+    @keyframes balloon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes rocket {
+      0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+      50% { transform: translate(-6px, 8px) rotate(2deg); }
+    }
+
+    .question-badge {
+      display: inline-flex;
+      gap: .5rem;
+      align-items: center;
+      background: rgba(255,212,59,.34);
+      border-radius: 999px;
+      padding: .6rem .9rem;
+      font-weight: 950;
+      margin-bottom: 16px;
+    }
+
+    .question-title {
+      font-size: clamp(1.35rem, 3vw, 2.2rem);
+      line-height: 1.28;
+      font-weight: 950;
+      max-width: 900px;
+      margin-bottom: 14px;
+    }
+
+    .question-equation {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 68px;
+      border-radius: 24px;
+      padding: 14px 16px;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 14px 28px rgba(36,48,74,.10);
+      font-weight: 950;
+      font-size: clamp(1.15rem, 2.6vw, 1.85rem);
+    }
+
+    .blank-token {
+      min-width: 80px;
+      text-align: center;
+      border: 3px dashed rgba(255,95,109,.66);
+      background: rgba(255,228,242,.72);
+      color: var(--red);
+      border-radius: 18px;
+      padding: 8px 14px;
+    }
+
+    .answer-area {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+      margin-top: 20px;
+      max-width: 620px;
+    }
+
+    .answer-input {
+      min-height: 62px;
+      border-radius: 20px;
+      border: 2px solid rgba(79,140,255,.20);
+      box-shadow: none !important;
+      font-size: 1.25rem;
+      font-weight: 950;
+      padding: 12px 18px;
+      background: rgba(255,255,255,.96);
+    }
+
+    .answer-input:focus {
+      border-color: rgba(79,140,255,.58);
+    }
+
+    .check-btn {
+      min-width: 150px;
+      min-height: 62px;
+      border-radius: 20px;
+      border: 0;
+      color: white;
+      background: linear-gradient(135deg, var(--green), var(--blue));
+      font-weight: 950;
+      font-size: 1.06rem;
+      box-shadow: 0 18px 34px rgba(31,167,116,.22);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .option-btn {
+      border: 0;
+      border-radius: 22px;
+      min-height: 72px;
+      padding: 12px;
+      color: var(--deep);
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 950;
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 14px 26px rgba(36,48,74,.10);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .option-btn.correct-choice {
+      background: rgba(31,167,116,.16);
+      outline: 3px solid rgba(31,167,116,.38);
+    }
+
+    .option-btn.wrong-choice {
+      background: rgba(255,95,109,.16);
+      outline: 3px solid rgba(255,95,109,.38);
+    }
+
+    .feedback-box {
+      display: none;
+      margin-top: 18px;
+      border-radius: 22px;
+      padding: 16px 18px;
+      font-weight: 850;
+      line-height: 1.55;
+      box-shadow: 0 14px 28px rgba(36,48,74,.08);
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: pop .3s ease;
+    }
+
+    .feedback-box.success {
+      background: rgba(31,167,116,.13);
+      border: 1px solid rgba(31,167,116,.20);
+    }
+
+    .feedback-box.error {
+      background: rgba(255,95,109,.13);
+      border: 1px solid rgba(255,95,109,.20);
+    }
+
+    @keyframes pop {
+      0% { transform: scale(.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .star-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      font-size: 1.8rem;
+    }
+
+    .star {
+      filter: grayscale(1);
+      opacity: .4;
+      transition: transform .25s ease, filter .25s ease, opacity .25s ease;
+    }
+
+    .star.active {
+      filter: grayscale(0);
+      opacity: 1;
+      transform: scale(1.16) rotate(-6deg);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      border-radius: 26px;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mini-card h3 {
+      font-weight: 950;
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .mini-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .trail-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.70);
+      margin-top: 10px;
+    }
+
+    .trail-no {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), var(--red));
+      color: white;
+      font-weight: 950;
+    }
+
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 99;
+      overflow: hidden;
+    }
+
+    .confetti {
+      position: absolute;
+      width: 12px;
+      height: 18px;
+      border-radius: 4px;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .shake {
+      animation: shake .38s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+
+    .pulse-win {
+      animation: pulseWin .58s ease;
+    }
+
+    @keyframes pulseWin {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .footer-note {
+      text-align: center;
+      color: rgba(36,48,74,.74);
+      font-weight: 800;
+      padding-top: 24px;
+    }
+
+    @media (max-width: 991.98px) {
+      .formula-grid,
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-shell {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .option-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .answer-area {
+        grid-template-columns: 1fr;
+      }
+
+      .check-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .app-shell {
+        padding-top: 14px;
+      }
+
+      .hero-card,
+      .learn-card,
+      .game-card,
+      .formula-card,
+      .mini-card {
+        border-radius: 24px;
+      }
+
+      .stat-grid,
+      .progress-shell {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .question-board {
+        min-height: 350px;
+      }
+
+      .question-board::before,
+      .question-board::after {
+        font-size: 2.25rem;
+      }
+
+      .option-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .chip-btn,
+      .sound-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .chip-row {
+        width: 100%;
+      }
+
+      .chip-row > * {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-shape shape-1">➗</div>
+  <div class="floating-shape shape-2">⭐</div>
+  <div class="floating-shape shape-3">🎲</div>
+  <div class="floating-shape shape-4">🧠</div>
+
+  <div class="celebration-layer" id="celebrationLayer"></div>
+
+  <main class="app-shell container">
+    <section class="glass-card hero-card mb-4">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <span class="brand-pill">🎮 ভাগের জাদুর খেলা</span>
+          <h1 class="hero-title">ভাজ্য, ভাজক, ভাগফল, ভাগশেষ শিখি <span class="gradient-text">হাসতে হাসতে!</span></h1>
+          <p class="hero-copy">
+            ছোট্ট শিক্ষার্থীদের জন্য মজার animation, practice game, score, stars, আর কোডে তৈরি sound effects দিয়ে ভাগের অঙ্ক শেখার সুন্দর একটি interactive app।
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <button class="main-btn btn-play" id="jumpToGameBtn">🚀 খেলা শুরু</button>
+            <button class="main-btn btn-learn" id="jumpToLearnBtn">📘 আগে শিখি</button>
+            <button class="main-btn btn-speak" id="speakIntroBtn">🔊 শুনে শিখি</button>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card">
+              <small>আজকের লক্ষ্য</small>
+              <strong>১০টি সঠিক</strong>
+            </div>
+            <div class="stat-card">
+              <small>মজার পুরস্কার</small>
+              <strong>⭐ স্টার সংগ্রহ</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="mascot-area">
+            <div class="mascot" id="mascot">🦊</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-card learn-card mb-4" id="learnSection">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+        <div>
+          <h2 class="section-title">১ মিনিটে পুরো নিয়ম</h2>
+          <p class="section-copy mb-0">সবচেয়ে বড় সূত্রটি মনে রাখলেই বাকি সব বের করা যায়।</p>
+        </div>
+        <button class="sound-toggle active" id="formulaSpeakBtn">🔊 সূত্র শুনি</button>
+      </div>
+
+      <div class="interactive-equation">
+        <span class="equation-token">ভাজ্য</span>
+        <span>=</span>
+        <span class="equation-token">ভাজক × ভাগফল</span>
+        <span>+</span>
+        <span class="equation-token">ভাগশেষ</span>
+      </div>
+
+      <div class="formula-grid mt-4">
+        <article class="formula-item" data-icon="🍎">
+          <h3>ভাজ্য বের করি</h3>
+          <div class="formula-box">ভাজ্য = ভাজক × ভাগফল + ভাগশেষ</div>
+          <p class="example-line">উদাহরণ: ৫ × ৭ + ২ = ৩৭</p>
+        </article>
+
+        <article class="formula-item" data-icon="🧩">
+          <h3>ভাজক বের করি</h3>
+          <div class="formula-box">ভাজক = (ভাজ্য − ভাগশেষ) ÷ ভাগফল</div>
+          <p class="example-line">উদাহরণ: (৩৭ − ২) ÷ ৭ = ৫</p>
+        </article>
+
+        <article class="formula-item" data-icon="🏆">
+          <h3>ভাগফল বের করি</h3>
+          <div class="formula-box">ভাগফল = (ভাজ্য − ভাগশেষ) ÷ ভাজক</div>
+          <p class="example-line">উদাহরণ: (৩৭ − ২) ÷ ৫ = ৭</p>
+        </article>
+
+        <article class="formula-item" data-icon="🎯">
+          <h3>ভাগশেষ বের করি</h3>
+          <div class="formula-box">ভাগশেষ = ভাজ্য − (ভাজক × ভাগফল)</div>
+          <p class="example-line">উদাহরণ: ৩৭ − (৫ × ৭) = ২</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="glass-card game-card mb-4" id="gameSection">
+      <div class="game-header">
+        <div>
+          <h2 class="section-title mb-1">ভাগ-ম্যাজিক গেম</h2>
+          <p class="section-copy mb-0">ফাঁকা জায়গার সঠিক মান বের করো। সঠিক হলে বাজবে আনন্দের sound!</p>
+        </div>
+        <div class="chip-row">
+          <button class="chip-btn active" data-level="easy">🌱 সহজ</button>
+          <button class="chip-btn" data-level="medium">🚀 মাঝারি</button>
+          <button class="chip-btn" data-level="hard">🔥 চ্যালেঞ্জ</button>
+          <button class="sound-toggle active" id="soundToggle">🔊 Sound On</button>
+        </div>
+      </div>
+
+      <div class="progress-shell">
+        <div class="game-stat">
+          <small>স্কোর</small>
+          <strong id="scoreText">0</strong>
+        </div>
+        <div class="game-stat">
+          <small>সঠিক</small>
+          <strong id="correctText">0</strong>
+        </div>
+        <div class="game-stat">
+          <small>ধারাবাহিক</small>
+          <strong id="streakText">0</strong>
+        </div>
+        <div class="game-stat">
+          <small>লেভেল</small>
+          <strong id="levelText">সহজ</strong>
+        </div>
+      </div>
+
+      <div class="question-board" id="questionBoard">
+        <div class="question-badge" id="questionBadge">🧠 মিশন: ভাজ্য খুঁজে বের করো</div>
+        <h3 class="question-title" id="questionTitle">প্রশ্ন প্রস্তুত হচ্ছে...</h3>
+        <div class="question-equation" id="questionEquation"></div>
+
+        <div class="answer-area">
+          <input type="number" class="form-control answer-input" id="answerInput" inputmode="numeric" placeholder="উত্তর লিখো" aria-label="উত্তর লিখো">
+          <button class="check-btn" id="checkBtn">✅ মিলাই</button>
+        </div>
+
+        <div class="option-grid" id="optionGrid"></div>
+
+        <div class="feedback-box" id="feedbackBox"></div>
+
+        <div class="star-track" id="starTrack" aria-label="স্টার সংগ্রহ">
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+          <span class="star">⭐</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mini-grid mb-4">
+      <article class="glass-card mini-card">
+        <span class="mini-icon">🪄</span>
+        <h3>সহজে মনে রাখার ছড়া</h3>
+        <p class="mb-0 fw-semibold">
+          “যাকে ভাগ করি সে ভাজ্য ভাই,<br>
+          দিয়ে ভাগ করি ভাজক তাই,<br>
+          ফল যা আসে ভাগফল নাম,<br>
+          শেষে যা থাকে ভাগশেষ দাম!”
+        </p>
+      </article>
+
+      <article class="glass-card mini-card">
+        <span class="mini-icon">🔍</span>
+        <h3>চটপট বুঝি</h3>
+        <div class="trail-item">
+          <span class="trail-no">১</span>
+          <div><strong>৩৭ ÷ ৫ = ৭</strong><br><small>ভাগশেষ ২</small></div>
+        </div>
+        <div class="trail-item">
+          <span class="trail-no">২</span>
+          <div><strong>৫ × ৭ + ২ = ৩৭</strong><br><small>এটাই মূল কৌশল</small></div>
+        </div>
+      </article>
+
+      <article class="glass-card mini-card">
+        <span class="mini-icon">🎤</span>
+        <h3>শুনে শিখো</h3>
+        <p class="mb-3">নিচের button চাপলে browser বাংলা বাক্য উচ্চারণ করার চেষ্টা করবে।</p>
+        <button class="main-btn btn-speak w-100" id="speakTrickBtn">🔊 ট্রিক শুনি</button>
+      </article>
+    </section>
+
+    <section class="glass-card formula-card">
+      <h2 class="section-title">শিক্ষক/অভিভাবকের জন্য ছোট নোট</h2>
+      <p class="section-copy mb-0">
+        Appটি practice-first ভাবে বানানো। প্রথমে formula দেখানো হয়, তারপর game দিয়ে একই ধারণা বারবার প্রয়োগ করানো হয়। Sound effects Web Audio API দিয়ে কোডে তৈরি; কোনো external audio file ব্যবহার করা হয়নি।
+      </p>
+    </section>
+
+    <p class="footer-note mb-0">Made for joyful math learning ✨</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <script>
+    const state = {
+      level: 'easy',
+      score: 0,
+      correct: 0,
+      streak: 0,
+      soundOn: true,
+      current: null,
+      locked: false
+    };
+
+    const levelLabels = {
+      easy: 'সহজ',
+      medium: 'মাঝারি',
+      hard: 'চ্যালেঞ্জ'
+    };
+
+    const missionLabels = {
+      dividend: 'ভাজ্য',
+      divisor: 'ভাজক',
+      quotient: 'ভাগফল',
+      remainder: 'ভাগশেষ'
+    };
+
+    const missionIcons = {
+      dividend: '🍉',
+      divisor: '🍪',
+      quotient: '🎯',
+      remainder: '🎁'
+    };
+
+    const scoreText = document.getElementById('scoreText');
+    const correctText = document.getElementById('correctText');
+    const streakText = document.getElementById('streakText');
+    const levelText = document.getElementById('levelText');
+    const questionBadge = document.getElementById('questionBadge');
+    const questionTitle = document.getElementById('questionTitle');
+    const questionEquation = document.getElementById('questionEquation');
+    const answerInput = document.getElementById('answerInput');
+    const checkBtn = document.getElementById('checkBtn');
+    const optionGrid = document.getElementById('optionGrid');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const soundToggle = document.getElementById('soundToggle');
+    const starTrack = document.getElementById('starTrack');
+    const questionBoard = document.getElementById('questionBoard');
+    const mascot = document.getElementById('mascot');
+    const celebrationLayer = document.getElementById('celebrationLayer');
+
+    const audioEngine = (() => {
+      let context = null;
+
+      function getContext() {
+        if (!context) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContext) return null;
+          context = new AudioContext();
+        }
+        if (context.state === 'suspended') {
+          context.resume();
+        }
+        return context;
+      }
+
+      function tone(freq, duration, type = 'sine', volume = 0.08, when = 0) {
+        if (!state.soundOn) return;
+        const ctx = getContext();
+        if (!ctx) return;
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = type;
+        oscillator.frequency.value = freq;
+        const start = ctx.currentTime + when;
+        const end = start + duration;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(volume, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, end);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(start);
+        oscillator.stop(end + 0.02);
+      }
+
+      function click() {
+        tone(420, 0.07, 'triangle', 0.05);
+      }
+
+      function correct() {
+        tone(523.25, 0.14, 'triangle', 0.07, 0);
+        tone(659.25, 0.14, 'triangle', 0.07, 0.12);
+        tone(783.99, 0.22, 'triangle', 0.08, 0.24);
+      }
+
+      function wrong() {
+        tone(220, 0.18, 'sawtooth', 0.045, 0);
+        tone(180, 0.24, 'sawtooth', 0.04, 0.12);
+      }
+
+      function levelUp() {
+        tone(392, 0.12, 'square', 0.045, 0);
+        tone(523.25, 0.12, 'square', 0.045, 0.12);
+        tone(659.25, 0.12, 'square', 0.045, 0.24);
+        tone(880, 0.28, 'triangle', 0.07, 0.36);
+      }
+
+      function next() {
+        tone(330, 0.08, 'triangle', 0.045);
+        tone(440, 0.11, 'triangle', 0.045, 0.08);
+      }
+
+      return { click, correct, wrong, levelUp, next };
+    })();
+
+    function bnNumber(value) {
+      return String(value).replace(/\d/g, digit => '০১২৩৪৫৬৭৮৯'[digit]);
+    }
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffled(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function limitsForLevel() {
+      if (state.level === 'medium') {
+        return { divisorMin: 3, divisorMax: 12, quotientMin: 3, quotientMax: 14 };
+      }
+      if (state.level === 'hard') {
+        return { divisorMin: 4, divisorMax: 18, quotientMin: 4, quotientMax: 22 };
+      }
+      return { divisorMin: 2, divisorMax: 9, quotientMin: 2, quotientMax: 10 };
+    }
+
+    function buildQuestion() {
+      const limit = limitsForLevel();
+      const divisor = randomInt(limit.divisorMin, limit.divisorMax);
+      const quotient = randomInt(limit.quotientMin, limit.quotientMax);
+      const remainder = randomInt(0, divisor - 1);
+      const dividend = divisor * quotient + remainder;
+      const keys = ['dividend', 'divisor', 'quotient', 'remainder'];
+      const target = keys[randomInt(0, keys.length - 1)];
+      const answer = { dividend, divisor, quotient, remainder }[target];
+
+      return { dividend, divisor, quotient, remainder, target, answer };
+    }
+
+    function renderQuestion() {
+      state.current = buildQuestion();
+      state.locked = false;
+      answerInput.value = '';
+      feedbackBox.className = 'feedback-box';
+      feedbackBox.innerHTML = '';
+      answerInput.disabled = false;
+      checkBtn.disabled = false;
+
+      const q = state.current;
+      const label = missionLabels[q.target];
+      questionBadge.textContent = `${missionIcons[q.target]} মিশন: ${label} খুঁজে বের করো`;
+      questionTitle.textContent = `${label} কত হবে? নিচের নিয়ম দেখে উত্তর দাও।`;
+
+      const display = {
+        dividend: q.target === 'dividend' ? '<span class="blank-token">?</span>' : `<span>${bnNumber(q.dividend)}</span>`,
+        divisor: q.target === 'divisor' ? '<span class="blank-token">?</span>' : `<span>${bnNumber(q.divisor)}</span>`,
+        quotient: q.target === 'quotient' ? '<span class="blank-token">?</span>' : `<span>${bnNumber(q.quotient)}</span>`,
+        remainder: q.target === 'remainder' ? '<span class="blank-token">?</span>' : `<span>${bnNumber(q.remainder)}</span>`
+      };
+
+      questionEquation.innerHTML = `
+        <span>ভাজ্য ${display.dividend}</span>
+        <span>=</span>
+        <span>ভাজক ${display.divisor}</span>
+        <span>×</span>
+        <span>ভাগফল ${display.quotient}</span>
+        <span>+</span>
+        <span>ভাগশেষ ${display.remainder}</span>
+      `;
+
+      renderOptions(q.answer);
+      setTimeout(() => answerInput.focus(), 120);
+    }
+
+    function renderOptions(answer) {
+      const choices = new Set([answer]);
+      const spread = state.level === 'hard' ? 12 : state.level === 'medium' ? 8 : 5;
+      while (choices.size < 4) {
+        const candidate = Math.max(0, answer + randomInt(-spread, spread));
+        choices.add(candidate);
+      }
+      const finalChoices = shuffled([...choices]);
+      optionGrid.innerHTML = finalChoices.map(value => `
+        <button class="option-btn" data-choice="${value}" aria-label="${value} বেছে নাও">${bnNumber(value)}</button>
+      `).join('');
+
+      optionGrid.querySelectorAll('.option-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          audioEngine.click();
+          answerInput.value = button.dataset.choice;
+          checkAnswer(Number(button.dataset.choice), button);
+        });
+      });
+    }
+
+    function explanationText(q) {
+      const d = bnNumber(q.dividend);
+      const v = bnNumber(q.divisor);
+      const f = bnNumber(q.quotient);
+      const r = bnNumber(q.remainder);
+
+      switch (q.target) {
+        case 'dividend':
+          return `ভাজ্য = ভাজক × ভাগফল + ভাগশেষ = ${v} × ${f} + ${r} = ${d}`;
+        case 'divisor':
+          return `ভাজক = (ভাজ্য − ভাগশেষ) ÷ ভাগফল = (${d} − ${r}) ÷ ${f} = ${v}`;
+        case 'quotient':
+          return `ভাগফল = (ভাজ্য − ভাগশেষ) ÷ ভাজক = (${d} − ${r}) ÷ ${v} = ${f}`;
+        case 'remainder':
+          return `ভাগশেষ = ভাজ্য − (ভাজক × ভাগফল) = ${d} − (${v} × ${f}) = ${r}`;
+        default:
+          return '';
+      }
+    }
+
+    function checkAnswer(valueFromButton = null, clickedButton = null) {
+      if (state.locked) return;
+      const rawValue = valueFromButton !== null ? valueFromButton : Number(answerInput.value);
+      if (answerInput.value.trim() === '' && valueFromButton === null) {
+        feedback('উত্তর লিখে তারপর মিলাও 😊', 'error');
+        answerInput.focus();
+        return;
+      }
+
+      state.locked = true;
+      answerInput.disabled = true;
+      checkBtn.disabled = true;
+
+      const q = state.current;
+      const isCorrect = Number(rawValue) === Number(q.answer);
+      const allButtons = optionGrid.querySelectorAll('.option-btn');
+
+      allButtons.forEach(button => {
+        const val = Number(button.dataset.choice);
+        if (val === q.answer) button.classList.add('correct-choice');
+        if (clickedButton && button === clickedButton && val !== q.answer) button.classList.add('wrong-choice');
+        button.disabled = true;
+      });
+
+      if (isCorrect) {
+        state.correct += 1;
+        state.streak += 1;
+        state.score += 10 + Math.min(10, state.streak);
+        feedback(`অসাধারণ! উত্তর ঠিক ✅<br><strong>${explanationText(q)}</strong>`, 'success');
+        audioEngine.correct();
+        questionBoard.classList.add('pulse-win');
+        mascot.textContent = state.streak >= 3 ? '🦁' : '🦊';
+        updateStars();
+
+        if (state.correct > 0 && state.correct % 5 === 0) {
+          launchConfetti();
+          audioEngine.levelUp();
+        }
+      } else {
+        state.streak = 0;
+        state.score = Math.max(0, state.score - 2);
+        feedback(`চেষ্টা সুন্দর ছিল! সঠিক উত্তর <strong>${bnNumber(q.answer)}</strong>।<br><strong>${explanationText(q)}</strong>`, 'error');
+        audioEngine.wrong();
+        questionBoard.classList.add('shake');
+        mascot.textContent = '🐣';
+      }
+
+      updateDashboard();
+      setTimeout(() => {
+        questionBoard.classList.remove('pulse-win', 'shake');
+      }, 650);
+
+      const nextBtn = document.createElement('button');
+      nextBtn.className = 'main-btn btn-play mt-3';
+      nextBtn.textContent = '➡️ পরের প্রশ্ন';
+      nextBtn.addEventListener('click', () => {
+        audioEngine.next();
+        renderQuestion();
+      });
+      feedbackBox.appendChild(document.createElement('br'));
+      feedbackBox.appendChild(nextBtn);
+    }
+
+    function feedback(message, type) {
+      feedbackBox.className = `feedback-box show ${type}`;
+      feedbackBox.innerHTML = message;
+    }
+
+    function updateDashboard() {
+      scoreText.textContent = bnNumber(state.score);
+      correctText.textContent = bnNumber(state.correct);
+      streakText.textContent = bnNumber(state.streak);
+      levelText.textContent = levelLabels[state.level];
+    }
+
+    function updateStars() {
+      const stars = [...starTrack.querySelectorAll('.star')];
+      stars.forEach((star, index) => {
+        if (index < Math.min(state.correct, stars.length)) star.classList.add('active');
+      });
+    }
+
+    function launchConfetti() {
+      const colors = ['#ff5f6d', '#ffd43b', '#1fa774', '#4f8cff', '#7c5cff', '#ff9f43'];
+      for (let i = 0; i < 70; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti';
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * .25}s`;
+        piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+        celebrationLayer.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+
+    function speakBangla(text) {
+      if (!('speechSynthesis' in window)) {
+        feedback('এই browser-এ speech support পাওয়া যায়নি।', 'error');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = 'bn-BD';
+      speech.rate = 0.88;
+      speech.pitch = 1.08;
+      window.speechSynthesis.speak(speech);
+    }
+
+    document.querySelectorAll('.chip-btn[data-level]').forEach(button => {
+      button.addEventListener('click', () => {
+        audioEngine.click();
+        document.querySelectorAll('.chip-btn[data-level]').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        state.level = button.dataset.level;
+        updateDashboard();
+        renderQuestion();
+      });
+    });
+
+    soundToggle.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      soundToggle.classList.toggle('active', state.soundOn);
+      soundToggle.textContent = state.soundOn ? '🔊 Sound On' : '🔇 Sound Off';
+      if (state.soundOn) audioEngine.click();
+    });
+
+    checkBtn.addEventListener('click', () => checkAnswer());
+    answerInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') checkAnswer();
+    });
+
+    document.getElementById('jumpToGameBtn').addEventListener('click', () => {
+      audioEngine.click();
+      document.getElementById('gameSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('jumpToLearnBtn').addEventListener('click', () => {
+      audioEngine.click();
+      document.getElementById('learnSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('speakIntroBtn').addEventListener('click', () => {
+      audioEngine.click();
+      speakBangla('ভাগের সবচেয়ে সহজ নিয়ম হলো, ভাজ্য সমান ভাজক গুণ ভাগফল যোগ ভাগশেষ। এই একটি সূত্র মনে রাখলেই সব বের করা যায়।');
+    });
+
+    document.getElementById('formulaSpeakBtn').addEventListener('click', () => {
+      audioEngine.click();
+      speakBangla('ভাজ্য সমান ভাজক গুণ ভাগফল যোগ ভাগশেষ। ভাজক বের করতে ভাজ্য থেকে ভাগশেষ বাদ দিয়ে ভাগফল দিয়ে ভাগ করতে হয়। ভাগফল বের করতে ভাজ্য থেকে ভাগশেষ বাদ দিয়ে ভাজক দিয়ে ভাগ করতে হয়।');
+    });
+
+    document.getElementById('speakTrickBtn').addEventListener('click', () => {
+      audioEngine.click();
+      speakBangla('যাকে ভাগ করি সে ভাজ্য। দিয়ে ভাগ করি ভাজক। ফল যা আসে ভাগফল। শেষে যা থাকে ভাগশেষ।');
+    });
+
+    updateDashboard();
+    renderQuestion();
+  </script>
+</body>
+</html>
